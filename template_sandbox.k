@@ -1,7 +1,7 @@
 namespace template_sandbox;
 
 import std;
-import .internal.core;
+import .internal.template_sandbox_core;
 
 struct SandboxPolicy {
     max_steps: i64 = 64,
@@ -36,7 +36,7 @@ fn render_limited(tpl: const u8[:], safe_val: const u8[:], pol: SandboxPolicy&, 
             if rel <= 0 { return 1; }
             let ident = trim(tpl[p + 2..p + 2 + rel]);
             p = p + 4 + rel;
-            if core::is_blocked_ident(ident) {
+            if template_sandbox_core::is_blocked_ident(ident) {
                 return 2;
             }
             buf.append(safe_val);

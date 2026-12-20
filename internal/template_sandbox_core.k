@@ -1,4 +1,4 @@
-namespace core;
+namespace template_sandbox_core;
 
 import std;
 

@@ -1,0 +1,8 @@
+{
+  "scope": "受限沙盒模板渲染器，强制执行禁用标识符黑名单（拒绝 __proto__/env/exec）、步数预算与输出字节预算上限。",
+  "domain": "覆盖合法变量、黑名单标识符、步数超限与输出超限共 32 组样本。",
+  "mutant": [
+    "if core::is_blocked_ident(ident) {",
+    "if core::is_blocked_ident(ident) && false {"
+  ]
+}

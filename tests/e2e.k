@@ -14,5 +14,10 @@ fn main() {
     // Byte budget exceeded
     let tight = template_sandbox::SandboxPolicy { max_steps: 32, max_bytes: 4 };
     assert(template_sandbox::render_limited("Hello {{user}}", "World", tight, out) == 3);
+
+    // Step budget exceeded & diagnostic
+    let low_steps = template_sandbox::SandboxPolicy { max_steps: 2, max_bytes: 32 };
+    let rc_s = template_sandbox::render_limited("abcdef", "x", low_steps, out);
+    assert(rc_s == 3 && template_sandbox::sandbox_diagnostic(rc_s) == "sandbox_budget_exceeded");
     print("E2E OK");
 }

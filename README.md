@@ -1,6 +1,6 @@
 # k-template-sandbox
 
-K0380 · 渲染预算控制 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0380 · 渲染预算控制 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 受限沙盒模板渲染器，强制执行禁用标识符黑名单（拒绝 __proto__/env/exec）、步数预算与输出字节预算上限。
 
@@ -11,7 +11,7 @@ K0380 · 渲染预算控制 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_sandbox;`：
 
 ```sh
-k add kense-labs/k-template-sandbox --version "^0.1.0"
+k add kense-labs/k-template-sandbox --version "^0.1.1"
 k lock
 k audit
 ```

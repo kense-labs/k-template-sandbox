@@ -31,10 +31,10 @@ fn render_limited(tpl: const u8[:], safe_val: const u8[:], pol: SandboxPolicy&, 
         if steps > pol.max_steps {
             return 3;
         }
-        if starts_with(tpl[p..], "{{") {
-            let rel = find(tpl[p + 2..], "}}");
+        if starts_with(template_sandbox_core::_k_sub(tpl[..], p, tpl.len), "{{") {
+            let rel = find(template_sandbox_core::_k_sub(tpl[..], p + 2, tpl.len), "}}");
             if rel <= 0 { return 1; }
-            let ident = trim(tpl[p + 2..p + 2 + rel]);
+            let ident = trim(template_sandbox_core::_k_sub(tpl[..], p + 2, p + 2 + rel));
             p = p + 4 + rel;
             if template_sandbox_core::is_blocked_ident(ident) {
                 return 2;
